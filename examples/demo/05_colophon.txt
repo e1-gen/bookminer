@@ -1,0 +1,9 @@
+Colophon
+
+This demo set was written for BookMiner and is released under CC0-1.0.
+It contains a synthetic page photograph, a typeset PDF, an EPUB, a DOCX
+and this plain-text colophon. None of the files contain third-party text
+or material from a non-public collection.
+
+The text is intentionally short: it exists to exercise every input format
+and to keep the repository small.

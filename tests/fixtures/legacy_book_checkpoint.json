@@ -1,0 +1,67 @@
+{
+  "book_id": "legacy_book",
+  "total_pages": 5,
+  "processed_pages": 5,
+  "last_page": 5,
+  "start_time": "2026-01-16T10:00:00",
+  "last_update": "2026-01-16T10:01:14",
+  "total_tokens": 2850,
+  "results": [
+    {
+      "page_number": 1,
+      "filename": "IMG_0001.jpg",
+      "status": "success",
+      "text": "# Книга\n\nСтарый текст страницы из реального формата checkpoint, достаточно длинный абзац. Старый текст страницы из реального формата checkpoint, достаточно длинный абзац. Старый текст страницы из реального формата checkpoint, достаточно длинный абзац. ",
+      "tokens_used": 900,
+      "processing_time": 4.2,
+      "timestamp": "2026-01-16T10:00:01",
+      "detected_page_num": 1,
+      "page_num_confidence": "high"
+    },
+    {
+      "page_number": 2,
+      "filename": "IMG_0002.jpg",
+      "status": "success",
+      "text": "## Глава 1\n\nСтарый текст страницы из реального формата checkpoint, достаточно длинный абзац. Старый текст страницы из реального формата checkpoint, достаточно длинный абзац. Старый текст страницы из реального формата checkpoint, достаточно длинный абзац. \n\nКадр из фильма «Пример»",
+      "tokens_used": 950,
+      "processing_time": 5.0,
+      "timestamp": "2026-01-16T10:00:07",
+      "detected_page_num": 2,
+      "page_num_confidence": "low"
+    },
+    {
+      "page_number": 3,
+      "filename": "IMG_0003.jpg",
+      "status": "error",
+      "text": null,
+      "error": "429 Resource exhausted",
+      "tokens_used": 0,
+      "processing_time": 60.0,
+      "timestamp": "2026-01-16T10:01:07",
+      "detected_page_num": null,
+      "page_num_confidence": "none"
+    },
+    {
+      "page_number": 4,
+      "filename": "IMG_0004.jpg",
+      "status": "success",
+      "text": "## Глава 1\n\nСтарый текст страницы из реального формата checkpoint, достаточно длинный абзац. Старый текст страницы из реального формата checkpoint, достаточно длинный абзац. Старый текст страницы из реального формата checkpoint, достаточно длинный абзац. \n\nКадр из фильма «Пример»",
+      "tokens_used": 950,
+      "processing_time": 5.0,
+      "timestamp": "2026-01-16T10:01:12",
+      "detected_page_num": null,
+      "page_num_confidence": "none"
+    },
+    {
+      "page_number": 5,
+      "filename": "IMG_0005.jpg",
+      "status": "success",
+      "text": "коротко",
+      "tokens_used": 50,
+      "processing_time": 1.0,
+      "timestamp": "2026-01-16T10:01:14",
+      "detected_page_num": null,
+      "page_num_confidence": "none"
+    }
+  ]
+}

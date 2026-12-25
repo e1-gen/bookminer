@@ -1,0 +1,40 @@
+x-bookminer: &bookminer
+  build: .
+  image: bookminer:latest
+  environment:
+    - GEMINI_API_KEY=${GEMINI_API_KEY}
+    - GROK_API_KEY=${GROK_API_KEY}
+    - OPENAI_API_KEY=${OPENAI_API_KEY}
+    - DASHSCOPE_API_KEY=${DASHSCOPE_API_KEY}
+    - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
+    - BOOKMINER_API_KEY=${BOOKMINER_API_KEY}
+    - BOOKMINER_ENGINE=${BOOKMINER_ENGINE:-gemini}
+    - BOOKMINER_MODEL=${BOOKMINER_MODEL:-}
+    - BOOKMINER_BASE_URL=${BOOKMINER_BASE_URL:-}
+    - BOOKMINER_MODE=${BOOKMINER_MODE:-page}
+    - BOOKMINER_TIMEOUT=${BOOKMINER_TIMEOUT:-}
+    - BOOKMINER_MAX_RETRIES=${BOOKMINER_MAX_RETRIES:-}
+    - BOOKMINER_MAX_CONCURRENT=${BOOKMINER_MAX_CONCURRENT:-}
+    - BOOKMINER_MAX_OUTPUT_TOKENS=${BOOKMINER_MAX_OUTPUT_TOKENS:-}
+    - BOOKMINER_TRANSLATION_MODEL=${BOOKMINER_TRANSLATION_MODEL:-}
+    - PYTHONUNBUFFERED=1
+  volumes:
+    # Mount data directories for persistence
+    - ./input:/app/input
+    - ./output:/app/output
+    - ./logs:/app/logs
+    - ./checkpoints:/app/checkpoints
+    # Demo set: docker compose run --rm bookminer run demo --engine mock --input examples/demo
+    - ./examples:/app/examples:ro
+  # Default command - override with: docker compose run --rm bookminer run <book_id>
+  command: ["--help"]
+
+services:
+  bookminer:
+    <<: *bookminer
+    container_name: bookminer
+
+  # Legacy name: `docker compose run --rm scanner my_book --export-pdf` keeps working
+  scanner:
+    <<: *bookminer
+    container_name: book-scanner

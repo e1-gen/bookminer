@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/e1-gen/bookminer/bookminer/export/dataset.schema.json",
+  "title": "BookMiner dataset page record",
+  "description": "One line of dataset.jsonl: a cleaned page of a book or document.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "book_id",
+    "page_no",
+    "source",
+    "source_path",
+    "source_filename",
+    "engine",
+    "model",
+    "markdown",
+    "quality",
+    "timestamps",
+    "tokens_used"
+  ],
+  "properties": {
+    "book_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "page_no": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "source": {
+      "type": "string",
+      "enum": ["image", "pdf", "epub", "docx", "txt", "md", "html", "unknown"]
+    },
+    "source_path": {
+      "type": "string"
+    },
+    "source_filename": {
+      "type": "string"
+    },
+    "engine": {
+      "type": ["string", "null"],
+      "description": "OCR engine (gemini/local/openai/grok/dashscope/openrouter/mock); null for pages taken from a text layer."
+    },
+    "model": {
+      "type": ["string", "null"],
+      "description": "OCR model name; null for pages taken from a text layer."
+    },
+    "markdown": {
+      "type": "string",
+      "minLength": 1
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["flag", "action", "chars", "lines", "removed_lines", "reasons"],
+      "properties": {
+        "flag": {
+          "type": "string",
+          "enum": ["clean", "partial", "short", "garbage"]
+        },
+        "action": {
+          "type": "string",
+          "enum": ["keep", "drop"]
+        },
+        "chars": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lines": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "removed_lines": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duplicate_of": {
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "reasons": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "timestamps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["processed_at", "scan_started_at"],
+      "properties": {
+        "processed_at": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scan_started_at": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "tokens_used": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

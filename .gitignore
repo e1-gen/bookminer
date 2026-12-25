@@ -1,0 +1,33 @@
+# Secrets
+.env
+*.key
+*.pem
+
+# Data folders
+input/
+output/
+checkpoints/
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+.claude/
+
+# OS
+.DS_Store
+
+# Packaging
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/

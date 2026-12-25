@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bookminer"
+version = "0.4.0"
+description = "Scanned book pages, PDF, EPUB and DOCX → clean Markdown and a JSONL dataset"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ihor Butenko (e1-gen)" }]
+keywords = ["ocr", "books", "archive", "vision", "markdown", "dataset", "qwen-vl", "gemini"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Text Processing :: Markup",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+dependencies = [
+    "google-genai>=1.0.0",
+    "openai>=1.0.0",
+    "Pillow>=10.0.0",
+    "pillow-heif>=0.16.0",
+    "reportlab>=4.0.0",
+    "markdown>=3.5.0",
+    "pypdfium2>=4.30.0",
+    "python-docx>=1.1.0",
+    "markdownify>=0.11.6",
+    "beautifulsoup4>=4.12.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7", "jsonschema>=4"]
+dev = ["pytest>=7", "jsonschema>=4", "ruff>=0.6"]
+
+[project.scripts]
+bookminer = "bookminer.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/e1-gen/bookminer"
+Issues = "https://github.com/e1-gen/bookminer/issues"
+
+[tool.setuptools.packages.find]
+include = ["bookminer*"]
+
+[tool.setuptools.package-data]
+"bookminer.export" = ["dataset.schema.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+src = ["bookminer", "tests", "examples", "scripts"]
+extend-exclude = ["scanner.py"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
